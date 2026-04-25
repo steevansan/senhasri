@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snehasri N – RF & Microwave Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #161620;
+      --border: #2a2a3a;
+      --accent: #7DF9C2;
+      --accent2: #5B8BFF;
+      --accent3: #FF6B9D;
+      --text: #e8e8f0;
+      --muted: #7a7a94;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ── Background grid ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(125,249,194,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125,249,194,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Glow orbs ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 10%; left: -150px; }
+    .orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 40%; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,15,.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: .15em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── Sections ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+    }
+    .hero-inner { max-width: 900px; }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: .35rem .8rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      animation: fadeUp .6s ease both;
+    }
+    h1 {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.0;
+      letter-spacing: -.02em;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 .line2 { color: var(--accent); }
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: .95rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 560px;
+      line-height: 1.8;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #0a0a0f; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* stats strip */
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp .7s .4s ease both;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    /* ── Container ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+    /* ── Section head ── */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+    }
+    .sec-title {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -.01em;
+    }
+    .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ── About ── */
+    #about { padding: 8rem 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-family: var(--mono);
+      font-size: .85rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .about-text p span { color: var(--text); }
+    .medal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .medal-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .medal-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .medal-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+    .medal-desc {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Education ── */
+    #education { padding: 8rem 0; background: var(--surface); }
+    .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.8rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color .25s;
+    }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-year {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+    }
+    .edu-deg {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .edu-inst {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: .3rem;
+    }
+    .edu-score {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--accent2);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* ── Skills ── */
+    #skills { padding: 8rem 0; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .skill-card {
+      padding: 1.8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-card:hover::after { opacity: .04; }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .skill-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: .4rem;
+    }
+    .skill-desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Projects ── */
+    #projects { padding: 8rem 0; background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .proj-card {
+      padding: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform .25s;
+    }
+    .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .proj-card:hover::before { transform: scaleY(1); }
+    .proj-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid var(--accent2);
+      padding: .2rem .6rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .proj-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      margin-bottom: .8rem;
+    }
+    .proj-desc { font-family: var(--mono); font-size: .72rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── Certifications & Participation ── */
+    #activities { padding: 8rem 0; }
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .act-block h3 {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+    .act-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .act-list li {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .act-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── Contact ── */
+    #contact { padding: 8rem 0; background: var(--surface); }
+    .contact-inner {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .contact-inner h2 {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .contact-inner p {
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: .7rem 1.4rem;
+      border-radius: 3px;
+      transition: all .25s;
+      letter-spacing: .08em;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    footer p {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .container { padding: 0 1.5rem; }
+      .about-grid, .projects-grid, .act-grid { grid-template-columns: 1fr; }
+      .edu-card { grid-template-columns: 1fr; gap: .5rem; }
+      .edu-score { text-align: left; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#hero" class="nav-logo">SN_PORTFOLIO</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">RF · Microwave · Optical · IoT</div>
+      <h1>
+        Snehasri N<br>
+        <span class="line2">Engineer &amp;<br>Researcher</span>
+      </h1>
+      <p class="hero-sub">
+        M.E in Microwave &amp; Optical Communication. Gold Medalist.<br>
+        Designing antennas, simulating EM fields, and building tomorrow's wireless systems.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="mailto:Snehasri1592002@gmail.com" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">8.87</div>
+          <div class="stat-label">M.E CGPA</div>
+        </div>
+        <div>
+          <div class="stat-num">🥇</div>
+          <div class="stat-label">Gold Medal – B.E First Rank</div>
+        </div>
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Papers Presented</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">About Me</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm <span>Snehasri N</span>, a postgraduate engineer specialising in
+            <span>Microwave and Optical Communication</span> from Alagappa Chettiar
+            Government College of Engineering and Technology, Karaikudi.
+          </p>
+          <p>
+            My passion lies in <span>antenna design and EM simulation</span> — I use
+            industry-standard tools like CST, HFSS, and ADS to model and optimise
+            RF systems for real-world applications including IoT and wireless networks.
+          </p>
+          <p>
+            I am driven by curiosity, leadership, and a desire to translate engineering
+            theory into <span>impactful, deployable solutions</span>.
+          </p>
+          <p>
+            📍 Pattukkottai – 614601, Tamil Nadu &nbsp;|&nbsp;
+            📞 +91 93454 60118
+          </p>
+        </div>
+        <div class="medal-box reveal">
+          <div class="medal-icon">🏅</div>
+          <div class="medal-title">Gold Medalist – B.E ECE</div>
+          <p class="medal-desc">
+            Awarded the Gold Medal for securing First Rank in Undergraduate Studies
+            (B.E – Electronics and Communication Engineering) at University College of
+            Engineering, Pattukkottai with a CGPA of 8.52.
+          </p>
+          <br/>
+          <div class="medal-icon" style="font-size:1.5rem">📄</div>
+          <div class="medal-title" style="font-size:.95rem">Conference Speaker</div>
+          <p class="medal-desc">
+            Presented research on "Design and Analysis of Tri-Band Printed Antenna"
+            at K. Ramakrishnan College of Technology, Trichy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Education</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="edu-list">
+        <div class="edu-card reveal">
+          <div class="edu-year">2023 – 2025</div>
+          <div>
+            <div class="edu-deg">M.E – Microwave &amp; Optical Communication</div>
+            <div class="edu-inst">Alagappa Chettiar Govt. College of Engineering &amp; Technology, Karaikudi</div>
+          </div>
+          <div class="edu-score">CGPA 8.87</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2019 – 2023</div>
+          <div>
+            <div class="edu-deg">B.E – Electronics &amp; Communication Engineering</div>
+            <div class="edu-inst">University College of Engineering, Pattukkottai</div>
+          </div>
+          <div class="edu-score">CGPA 8.52 🥇</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2018 – 2019</div>
+          <div>
+            <div class="edu-deg">HSC</div>
+            <div class="edu-inst">Govt. Girls Higher Secondary School, Pattukkottai</div>
+          </div>
+          <div class="edu-score">79%</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2016 – 2017</div>
+          <div>
+            <div class="edu-deg">SSLC</div>
+            <div class="edu-inst">Govt. Girls Higher Secondary School, Pattukkottai</div>
+          </div>
+          <div class="edu-score">96%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Technical Skills</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">📡</div>
+          <div class="skill-name">CST – Computer Simulation Technology</div>
+          <div class="skill-desc">Full-wave 3D EM simulation for antenna design and microwave component analysis.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">HFSS – High Frequency Structure Simulator</div>
+          <div class="skill-desc">Finite-element EM field simulation for high-frequency structures and passive components.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">ADS – Advanced Design System</div>
+          <div class="skill-desc">RF and microwave circuit design, simulation, and layout optimisation.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">OptiSystem</div>
+          <div class="skill-desc">Optical communication system design, modelling, and performance evaluation.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">C Programming Language</div>
+          <div class="skill-desc">Embedded logic programming for hardware-interfaced applications.</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔌</div>
+          <div class="skill-name">IoT &amp; Raspberry Pi</div>
+          <div class="skill-desc">Certified in IoT applications; hands-on experience interfacing sensors and actuators.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Projects</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="proj-card reveal">
+          <div class="proj-tag">M.E · Antenna Design</div>
+          <div class="proj-title">Tri-Band Printed Antenna – Design &amp; Analysis</div>
+          <p class="proj-desc">Designed and analysed a tri-band printed antenna using CST software, targeting multiple wireless frequency bands. Results were presented at a national-level conference at K. Ramakrishnan College of Technology, Trichy.</p>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-tag">M.E · IoT · Antenna</div>
+          <div class="proj-title">Circularly Polarised Dual-Band Antenna for IoT</div>
+          <p class="proj-desc">Designed a circularly polarised dual-band printed antenna with and without air-stack configurations using CST, optimised for IoT application deployment in modern wireless environments.</p>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-tag">B.E · Embedded · Safety</div>
+          <div class="proj-title">Real-Time Drowsiness Detection via Eye State Analysis</div>
+          <p class="proj-desc">Built a real-time driver drowsiness identification system using Arduino and C programming. The system monitors eye-state patterns to trigger alerts, improving road safety. Presented at ARJ College of Engineering, Mannargudi.</p>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-tag">B.E · Smart City · IBM</div>
+          <div class="proj-title">Smart Waste Management System</div>
+          <p class="proj-desc">Developed an intelligent waste monitoring and management system for metropolitan cities under IBM's Nalaiya Thiran initiative, leveraging smart sensors and data-driven alerts for efficient waste collection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+  <section id="activities">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Activities &amp; Certifications</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="act-grid">
+        <div class="act-block reveal">
+          <h3>Certifications</h3>
+          <ul class="act-list">
+            <li>IoT and Its Applications using Raspberry Pi – Conducted by TCS iON</li>
+          </ul>
+        </div>
+        <div class="act-block reveal">
+          <h3>Academic Participation</h3>
+          <ul class="act-list">
+            <li>Conference paper on "Tri-Band Printed Antenna" at K. Ramakrishnan College of Technology, Trichy</li>
+            <li>Online Webinar on Research Methodology – National Institute of Technical Teachers Training and Research, Chandigarh</li>
+            <li>Workshop on Android Development – Madras Institute of Technology, Chennai</li>
+            <li>Paper on "Smart Farmer" – Dhanalakshmi Srinivasan University, Trichy</li>
+            <li>Paper on "Real-Time Drowsiness Identification" – ARJ College of Engineering, Mannargudi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner reveal">
+        <h2>Let's Connect</h2>
+        <p>
+          I'm open to research opportunities, collaborations, and roles in RF/microwave engineering,
+          antenna design, and optical communication. Feel free to reach out.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:Snehasri1592002@gmail.com" class="contact-link">
+            <span>✉</span> Snehasri1592002@gmail.com
+          </a>
+          <a href="tel:+919345460118" class="contact-link">
+            <span>📞</span> +91 93454 60118
+          </a>
+          <a href="#" class="contact-link">
+            <span>📍</span> Pattukkottai, Tamil Nadu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Snehasri N – All rights reserved.</p>
+    <p>Built for GitHub Pages · RF &amp; Microwave Engineer</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
